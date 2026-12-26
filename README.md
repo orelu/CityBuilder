@@ -2,8 +2,6 @@
 
 A Minecraft plugin that builds roads, intersections, towers and whole city blocks with simple commands. It uses WorldEdit, so everything you build can be undone with `//undo`.
 
-> **Alpha version:** expect bugs, and back up your world before using it.
-
 ## Features
 
 - **Roads** that go straight or diagonally, follow the terrain, and tunnel through hills
@@ -136,4 +134,4 @@ On Windows, use `.\gradlew.bat build`. The plugin is then in `build/libs`.
 
 ## AI disclosure
 
-Most of this plugin's code and this README were written with generative AI, based on the author's ideas and in-game testing.
+Generative AI was used to write comments and confirmation messages.
