@@ -1,0 +1,281 @@
+# Use "/road reload" after changing this file.
+#
+# "/road create <name>" makes a road type out of a WorldEdit selection and adds it here. "/road delete <name>" deletes it.
+# The types that come with the plugin can be changed, but if they are deleted, they are added again when the server starts.
+
+limits:
+  # The widest road (up to 63), sidewalks included.
+  max-width: 31
+  # The longest road that can be built with one command (up to 2000).
+  max-length: 500
+  # How much of a road can be selected for /road create (up to 128).
+  max-selection-length: 64
+
+settings:
+  # What fills the gap between a road and the ground below it, if a command doesn't say anything else:
+  # none leaves it open, ground uses the same block as the ground there, or use any full block like stone.
+  # Several blocks are mixed randomly: [stone, andesite]
+  fill-block: none
+  # If a road starts underground or underwater, it stays there instead of going up to the surface.
+  # Underwater it follows the ground below the water. Underground it stays at the same height, except with horizontalmap and fullmap.
+  # This only happens if all of it can be below the surface. It isn't used in the nether.
+  stays-under-surface: true
+  # If /road remove asks before it removes a road.
+  confirm-road-removal: true
+
+# Every road type can be used by its name: /road <type> <length>
+# The road goes in the direction you are looking, which can also be diagonal.
+# "/grid <roads along x> <roads along z> <type>" builds a grid in your WorldEdit selection.
+# "/road remove" removes the road you are standing on, and puts back what was there before.
+# After the length, or the type of a grid, you can add these in any order, for example: /road city 50 terrain:straight fillblock:stone
+#   width:7      Width of the whole road.
+#   terrain:     How the road follows the ground:
+#     straight       Stays at the same height.
+#     softfollow     Long level parts, with few stairs.
+#     hardfollow     Closer to the ground, with shorter level parts. This is the default.
+#     horizontalmap  Matches the ground, but the road is level from one side to the other.
+#     fullmap        Every block matches the ground, also from one side to the other. Not for types with a pattern.
+#                    Both level bumps and dips that are shorter than 3 blocks.
+#   objects:10   Clears the trees up to this many blocks away (0 to 25).
+#   objects:alltrees  Clears all trees, also allleaves, allflowers, allplants or all. Several can be used with commas between them.
+#                With a grid, this is everything in your selection. With a road, it is everything up to 25 blocks away,
+#                or closer with a distance: objects:10,alltrees
+#   sidewalk:2   Width of the sidewalk on each side.
+#   fillblock:stone  Fills the gap between the road and the ground below it. Can also be ground or none. The default is in settings.
+#                Several blocks are mixed randomly, and one that is there twice is used more often: fillblock:stone,stone,andesite
+#   tunnelwalls:stone_bricks,cracked_stone_bricks  The walls and the ceiling of tunnels, instead of the ones from the road type.
+#                Also holds back water next to the road. Can be full blocks and glass.
+#   staysundersurface:false  Only for /road. The default is in settings.
+#
+# Only road-blocks is required. Everything else can be left out.
+#
+#   width             Default width of the whole road, sidewalks included (3 to max-width).
+#   middle-blocks     The line in the middle. The blocks are placed in order along the road, so
+#                     [yellow_concrete, yellow_concrete, black_concrete] makes a dashed line.
+#   road-blocks       If there are several blocks, they are mixed randomly. Write one twice to use it more often.
+#   sidewalks         true or false.
+#   sidewalk-width    Default width of the sidewalk on each side (1 to 10).
+#   sidewalk-blocks   Slabs make a raised sidewalk. Full blocks are level with the road.
+#   steps             What is used where the road goes up or down.
+#     type            stairs, slabs or none.
+#     road            The stairs or slab for the road, and for the middle and the sidewalk if those are left out.
+#                     With none, the block of the road is used. With a pattern, every block uses its own stairs or slab,
+#                     and blocks that don't have any stay as they are, so road, middle and sidewalk aren't needed.
+#     middle
+#     sidewalk        Not used by raised sidewalks, as they already have half steps.
+#   road-light        A light in the middle line of the road.
+#     block
+#     spacing         Blocks between two lights.
+#   streetlights
+#     style           One of the streetlight-styles below.
+#     spacing         Blocks between two streetlights.
+#   tunnel
+#     shape           round or square.
+#     blocks          The walls and the ceiling. Several blocks are mixed randomly. Also used to hold back water next to a road.
+#     light           A light in the ceiling.
+#     light-spacing
+#   pattern           The exact blocks of a road, which repeat along it. /road create adds this to roads that aren't simple.
+#                     The width can't be changed then. The other blocks are still used for intersections and tunnels.
+#     key             A letter for every block. Blocks with a direction are set as if the road goes north.
+#     layers          Layer 0 is the surface, 1 is the block above it, up to 7. Each line is one block further along
+#                     the road, from left to right. A dot means that nothing is placed there.
+road-types:
+  city:
+    width: 5
+    middle-blocks: [yellow_concrete, yellow_concrete, black_concrete, black_concrete]
+    road-blocks: [black_concrete]
+    sidewalks: true
+    sidewalk-width: 1
+    sidewalk-blocks: [smooth_stone_slab]
+    steps:
+      type: stairs
+      road: black_concrete_stairs
+      middle: yellow_concrete_stairs
+    tunnel:
+      shape: square
+      blocks: [smooth_stone]
+
+  city_streetlights:
+    width: 9
+    middle-blocks: [yellow_concrete, yellow_concrete, black_concrete, black_concrete]
+    road-blocks: [black_concrete]
+    sidewalks: true
+    sidewalk-width: 2
+    sidewalk-blocks: [smooth_stone_slab]
+    steps:
+      type: stairs
+      road: black_concrete_stairs
+      middle: yellow_concrete_stairs
+    streetlights:
+      style: modern
+      spacing: 14
+    tunnel:
+      shape: square
+      blocks: [smooth_stone]
+      light: sea_lantern
+      light-spacing: 7
+
+  wooden:
+    width: 5
+    road-blocks: [oak_planks]
+    sidewalks: true
+    sidewalk-width: 1
+    sidewalk-blocks: [cobblestone]
+    steps:
+      type: stairs
+      road: oak_stairs
+      sidewalk: cobblestone_stairs
+    tunnel:
+      shape: square
+      blocks: [spruce_planks]
+
+  wooden_streetlights:
+    width: 5
+    road-blocks: [oak_planks]
+    sidewalks: true
+    sidewalk-width: 1
+    sidewalk-blocks: [cobblestone]
+    steps:
+      type: stairs
+      road: oak_stairs
+      sidewalk: cobblestone_stairs
+    streetlights:
+      style: lantern_post
+      spacing: 10
+    tunnel:
+      shape: square
+      blocks: [spruce_planks]
+      light: glowstone
+      light-spacing: 8
+
+  old_town:
+    width: 7
+    road-blocks: [cobblestone, cobblestone, stone_bricks, andesite]
+    sidewalks: true
+    sidewalk-width: 1
+    sidewalk-blocks: [stone_brick_slab]
+    steps:
+      type: slabs
+      road: cobblestone_slab
+    streetlights:
+      style: hanging_lantern
+      spacing: 12
+    tunnel:
+      shape: round
+      blocks: [stone_bricks, stone_bricks, cracked_stone_bricks, mossy_stone_bricks]
+      light: glowstone
+      light-spacing: 8
+
+  highway:
+    width: 13
+    middle-blocks: [white_concrete, white_concrete, white_concrete, gray_concrete, gray_concrete]
+    road-blocks: [gray_concrete]
+    sidewalks: false
+    steps:
+      type: slabs
+      road: polished_andesite_slab
+    road-light:
+      block: sea_lantern
+      spacing: 10
+    streetlights:
+      style: highway
+      spacing: 20
+    tunnel:
+      shape: round
+      blocks: [light_gray_concrete]
+      light: sea_lantern
+      light-spacing: 5
+
+# Streetlights stand on the sidewalk, or next to the road if there is no sidewalk.
+#   pole         Fences, walls, bars and full blocks look best.
+#   height       3 to 6.
+#   arm-length   How far the light hangs over the road (0 to 4). With 0, it is on top of the pole.
+streetlight-styles:
+  modern:
+    pole: iron_bars
+    height: 5
+    arm-length: 1
+    light: sea_lantern
+  highway:
+    pole: iron_bars
+    height: 6
+    arm-length: 3
+    light: sea_lantern
+  lantern_post:
+    pole: oak_fence
+    height: 3
+    arm-length: 0
+    light: lantern
+  hanging_lantern:
+    pole: dark_oak_fence
+    height: 4
+    arm-length: 1
+    light: lantern
+
+# "/intersection <type>" adds one of these to the closest intersection, and "/intersection remove" removes it again.
+# "/intersection create <name>" copies an intersection that you selected with WorldEdit. "/intersection delete <name>" deletes one of those.
+# Everything can be left out.
+#   crosswalk
+#     stripe         The block of the stripes.
+#     gap            The block between the stripes. If it is left out, the blocks of the road are used.
+#     width          How much of the road it covers (1 to 6).
+#     distance       Blocks between the intersection and the crosswalk (0 to 10).
+#   stop-line        Only on the side of the road that goes to the intersection.
+#     block
+#     distance       Blocks between the crosswalk, or the intersection, and the line (0 to 10).
+#   traffic-lights   These are only decoration and don't change.
+#     pole           Fences, walls, bars and full blocks look best.
+#     height         5 to 7.
+#     lights         From top to bottom. With a height of 7, there can be up to 3.
+#   corner-radius    Makes the corners round (2 to 10). They are made smaller if there is something in the way.
+#   drive-on         right or left.
+#   pattern          The exact blocks, added by /intersection create. Nothing else is used then, and it only fits roads with the same widths.
+#     road           The first and last letter of the road that goes up and down in the layers.
+#     other-road     The first and last line of the other road.
+#     sides          Where there are roads: north is the end of the layers, east is the right.
+#     key, layers    Like the pattern of a road.
+intersection-types:
+  crosswalks:
+    crosswalk:
+      stripe: white_concrete
+      width: 2
+
+  stop_lines:
+    stop-line:
+      block: white_concrete
+
+  crosswalks_stop_lines:
+    crosswalk:
+      stripe: white_concrete
+      width: 2
+    stop-line:
+      block: white_concrete
+
+  rounded:
+    corner-radius: 4
+
+  rounded_crosswalks:
+    corner-radius: 4
+    crosswalk:
+      stripe: white_concrete
+      width: 2
+
+  traffic_lights:
+    stop-line:
+      block: white_concrete
+    traffic-lights:
+      pole: iron_bars
+      height: 7
+      lights: [red_concrete, yellow_concrete, lime_concrete]
+
+  full:
+    corner-radius: 4
+    crosswalk:
+      stripe: white_concrete
+      width: 2
+    stop-line:
+      block: white_concrete
+    traffic-lights:
+      pole: iron_bars
+      height: 7
+      lights: [red_concrete, yellow_concrete, lime_concrete]

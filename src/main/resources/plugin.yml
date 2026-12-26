@@ -1,0 +1,65 @@
+name: CityBuilder
+version: '${version}'
+
+main: mounterisa.cityBuilder.CityBuilder
+api-version: '26.3'
+depend: [WorldEdit]
+
+commands:
+  clearforest:
+    description: Clears the trees and plants inside of your WorldEdit selection.
+    usage: /<command> [types]
+    aliases: [removeforest]
+  road:
+    description: Builds a road in the direction you are looking, or removes one. Also creates and deletes road types.
+    usage: '/<command> <type> <length> [width:] [terrain:] [objects:] [sidewalk:] [fillblock:] [tunnelwalls:] [staysundersurface:]'
+  grid:
+    description: Builds a grid of roads inside of your WorldEdit selection.
+    usage: '/<command> <roads along x> <roads along z> <type> [width:] [terrain:] [objects:] [sidewalk:] [fillblock:] [tunnelwalls:]'
+  intersection:
+    description: Adds crosswalks, stop lines, traffic lights or rounded corners to an intersection. Also creates and deletes intersection types.
+    usage: '/<command> <type>, or /<command> remove'
+  building:
+    description: Places a saved building in your WorldEdit selection, facing the closest road. Also saves and deletes buildings.
+    usage: '/<command> <name or group:name> [base block] [distance:] [floors:], or /<command> save <name>'
+  cityblock:
+    description: Builds a grid of roads inside of your WorldEdit selection, with buildings between them.
+    usage: '/<command> <roads along x> <roads along z> <road type> <building or group:name> [base block] [buildings:] [distance:] [floors:]'
+
+permissions:
+  citybuilder.clearforest:
+    description: Allows players to use /clearforest.
+    default: op
+  citybuilder.reload:
+    description: Allows players to use /road reload.
+    default: op
+  citybuilder.removeroad:
+    description: Allows players to use /road remove, which removes the road they are standing on.
+    default: op
+  citybuilder.cleardata:
+    description: Allows players to use /road cleardata, which forgets where all roads are.
+    default: op
+  citybuilder.roadtypes:
+    description: Allows players to use /road create and /road delete.
+    default: op
+  citybuilder.road:
+    description: Allows players to use /road.
+    default: op
+  citybuilder.intersection:
+    description: Allows players to use /intersection.
+    default: op
+  citybuilder.intersectiontypes:
+    description: Allows players to use /intersection create and /intersection delete.
+    default: op
+  citybuilder.building:
+    description: Allows players to place buildings with /building.
+    default: op
+  citybuilder.cityblock:
+    description: Allows players to use /cityblock.
+    default: op
+  citybuilder.savebuildings:
+    description: Allows players to use /building save, /building delete and /building group.
+    default: op
+  citybuilder.grid:
+    description: Allows players to use /grid.
+    default: op
